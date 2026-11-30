@@ -13,9 +13,13 @@ import icon from 'astro-icon';
 import { injectCommonData } from './src/loaders/inject-common-data';
 
 import { lazyImagesRehypePlugin, readingTimeRemarkPlugin, responsiveTablesRehypePlugin } from './src/utils/frontmatter';
+import { createSitemapFilter } from './src/utils/sitemap';
 import astrowind from './vendor/integration';
+import type { Config } from './vendor/integration/utils/configBuilder';
+import loadConfig from './vendor/integration/utils/loadConfig';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const themeConfig = (await loadConfig(path.join(__dirname, 'src/config.yaml'))) as Config;
 
 const hasExternalScripts = true;
 const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroIntegration)[] = []) =>
@@ -39,7 +43,7 @@ export default defineConfig({
   },
 
   integrations: [
-    sitemap(),
+    sitemap({ filter: createSitemapFilter(themeConfig) }),
     mdx(),
     react(),
     icon({
