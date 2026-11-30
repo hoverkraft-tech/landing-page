@@ -30,7 +30,7 @@ Validates the branding manifest against JSON schema and parses it for use in the
 ## Usage
 
 ```yaml
-- uses: hoverkraft-tech/landing-page/.github/actions/validate-manifest@86a0048c196e4aaa8b03076606866a9ca4ceb933 # 2.4.0
+- uses: hoverkraft-tech/landing-page/.github/actions/validate-manifest@8fc90c3c09d9d11015b3e2defa03bd646e0857f8 # 2.5.0
   with:
     # The manifest JSON string from the repository dispatch event
     # This input is required.

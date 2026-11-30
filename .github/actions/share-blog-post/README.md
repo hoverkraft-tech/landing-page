@@ -30,7 +30,7 @@ Publish blog posts to social networks via Postiz using OpenAI for snippets.
 ## Usage
 
 ````yaml
-- uses: hoverkraft-tech/landing-page/.github/actions/share-blog-post@86a0048c196e4aaa8b03076606866a9ca4ceb933 # 2.4.0
+- uses: hoverkraft-tech/landing-page/.github/actions/share-blog-post@8fc90c3c09d9d11015b3e2defa03bd646e0857f8 # 2.5.0
   with:
     # Newline-separated list of post folder names to share
     # This input is required.

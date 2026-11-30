@@ -63,7 +63,7 @@ on:
 permissions: {}
 jobs:
   update-branding-assets:
-    uses: hoverkraft-tech/landing-page/.github/workflows/update-branding-assets.yml@86a0048c196e4aaa8b03076606866a9ca4ceb933 # 2.4.0
+    uses: hoverkraft-tech/landing-page/.github/workflows/update-branding-assets.yml@8fc90c3c09d9d11015b3e2defa03bd646e0857f8 # 2.5.0
     permissions:
       contents: read
     with:
