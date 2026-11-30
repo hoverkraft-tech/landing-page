@@ -30,7 +30,7 @@ Generates TypeScript files for brand colors, mission, typography, and logos from
 ## Usage
 
 ```yaml
-- uses: hoverkraft-tech/landing-page/.github/actions/generate-brand-content@86a0048c196e4aaa8b03076606866a9ca4ceb933 # 2.4.0
+- uses: hoverkraft-tech/landing-page/.github/actions/generate-brand-content@8fc90c3c09d9d11015b3e2defa03bd646e0857f8 # 2.5.0
   with:
     # The branding version
     # This input is required.
