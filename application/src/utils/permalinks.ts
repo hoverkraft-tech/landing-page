@@ -1,6 +1,7 @@
-import { APP_BLOG, SITE } from 'astrowind:config';
+import { APP_BLOG, I18N, SITE } from 'astrowind:config';
 import slugify from 'limax';
 
+import { routes } from '~/i18n/routes';
 import { trim } from '~/utils/utils';
 
 type PermalinkTarget = {
@@ -37,13 +38,19 @@ export const POST_PERMALINK_PATTERN = trimSlash(APP_BLOG?.post?.permalink || `${
 
 /** */
 export const getCanonical = (path = ''): string | URL => {
-  const url = String(new URL(path, SITE.site));
-  if (SITE.trailingSlash == false && path && url.endsWith('/')) {
-    return url.slice(0, -1);
-  } else if (SITE.trailingSlash == true && path && !url.endsWith('/')) {
-    return url + '/';
+  const url = new URL(path, SITE.site);
+  const defaultRoutes = routes[I18N.language as keyof typeof routes] as Record<string, string> | undefined;
+  const localizedPath = defaultRoutes?.[trimSlash(url.pathname)];
+
+  if (localizedPath && url.origin === new URL(SITE.site).origin) {
+    url.pathname = `/${localizedPath}`;
   }
-  return url;
+
+  if (url.pathname !== '/') {
+    url.pathname = `/${trimSlash(url.pathname)}${SITE.trailingSlash ? '/' : ''}`;
+  }
+
+  return url.toString();
 };
 
 /** */

@@ -1,4 +1,4 @@
-import { BLOG_BASE } from '~/utils/permalinks';
+import { BLOG_BASE, CATEGORY_BASE, TAG_BASE } from '~/utils/permalinks';
 import { BLOG_TRANSLATION_KEY_BY_PATH, BLOG_TRANSLATIONS_BY_KEY } from './path-translations';
 import { defaultLang, routes, ui } from './ui';
 
@@ -54,6 +54,22 @@ export function useTranslatedPath(lang: keyof typeof ui) {
       const [firstSegment, ...rest] = segments;
       const defaultRoutes = routesByLang[defaultLang as string] ?? {};
       const currentRoutes = routesByLang[lang as string] ?? {};
+
+      // Taxonomies are shared across blog languages; translated archive routes do not exist.
+      // Pagination and translated training tags can also have different URLs or page counts.
+      if (targetLang !== lang) {
+        if (
+          firstSegment === CATEGORY_BASE ||
+          firstSegment === TAG_BASE ||
+          (firstSegment === BLOG_BASE && rest.length === 1 && /^\d+$/.test(rest[0]))
+        ) {
+          return buildLocalizedPath([BLOG_BASE], targetLang);
+        }
+
+        if (firstSegment === currentRoutes.trainings && rest[0] === 'tag') {
+          return buildLocalizedPath([routesByLang[targetLang].trainings], targetLang);
+        }
+      }
 
       const defaultKey =
         defaultRoutes[firstSegment] !== undefined

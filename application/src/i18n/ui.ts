@@ -1,5 +1,7 @@
 import { I18N } from 'astrowind:config';
 
+export { routes } from './routes';
+
 export const ui = {
   fr: {
     'nav.home': 'Accueil',
@@ -404,36 +406,6 @@ export const ui = {
     'training.detail.outlineDesc': 'Day',
   },
 } as const;
-
-export const routes = {
-  fr: {
-    methodology: 'methodologie',
-    offers: 'offres',
-    trainings: 'formations',
-    'platform-builder': 'platform-builder',
-    'open-kraft': 'open-kraft',
-    'brand-guidelines': 'charte-graphique',
-    partners: 'partenaires',
-    'maturity-assessment': 'radar-maturite',
-    'maturity-assessment-share': 'radar-maturite-partage',
-  },
-  en: {
-    about: 'about',
-    methodology: 'methodology',
-    offers: 'offers',
-    trainings: 'trainings',
-    'platform-builder': 'platform-builder',
-    'open-kraft': 'open-kraft',
-    contact: 'contact',
-    partners: 'partners',
-    blog: 'blog',
-    privacy: 'privacy',
-    terms: 'terms',
-    'brand-guidelines': 'brand-guidelines',
-    'maturity-assessment': 'maturity-assessment',
-    'maturity-assessment-share': 'maturity-assessment-share',
-  },
-};
 
 export type SupportedLanguage = keyof typeof ui;
 

@@ -99,11 +99,16 @@ describe('permalinks (with trailingSlash: false)', () => {
         tag: { pathname: 'tag' },
         post: { permalink: 'blog/%slug%' },
       },
-      I18N: { language: 'en' },
+      I18N: { language: 'fr' },
     }));
 
     const { getCanonical: getCanonicalNoSlash } = await import('~/utils/permalinks');
     expect(String(getCanonicalNoSlash('/hello'))).toBe('https://example.com/hello');
     expect(String(getCanonicalNoSlash('/hello/'))).toBe('https://example.com/hello');
+    expect(String(getCanonicalNoSlash('/'))).toBe('https://example.com/');
+    expect(String(getCanonicalNoSlash('/offers'))).toBe('https://example.com/offres');
+    expect(String(getCanonicalNoSlash('/offres'))).toBe('https://example.com/offres');
+    expect(String(getCanonicalNoSlash('/en/offers'))).toBe('https://example.com/en/offers');
+    expect(String(getCanonicalNoSlash('/blog/offers'))).toBe('https://example.com/blog/offers');
   });
 });
