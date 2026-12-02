@@ -12,7 +12,7 @@ permissions: {}
 jobs:
   lint:
     name: linter
-    uses: hoverkraft-tech/ci-github-common/.github/workflows/linter.yml@23aa1846c8c6d829f321984b6d0252ebc36b01ee # PR #683 (unreleased)
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/linter.yml@d2ffd56d454d76f14fef75ec9a3feeb0fb94843e # PR #683 (unreleased)
     permissions:
       actions: read
       contents: read
@@ -23,7 +23,7 @@ jobs:
       statuses: write
 
   continuous-integration-actions:
-    uses: hoverkraft-tech/ci-github-nodejs/.github/workflows/continuous-integration.yml@3ba26a82aae406c87bb99c80dfe46299fc808cbb # PR #624 (unreleased)
+    uses: hoverkraft-tech/ci-github-nodejs/.github/workflows/continuous-integration.yml@36be3d131d95b6a0987a8819b7846f52369b8aac # PR #624 (unreleased)
     permissions:
       contents: read
       id-token: write
@@ -41,11 +41,10 @@ jobs:
       working-directory: ${{ matrix.working-directory }}
       build: ""
       lint: ""
-      test: '{"test-results":"junit.xml","test-coverage":"coverage/lcov.info"}'
       dependency-review: false
 
   continuous-integration:
-    uses: hoverkraft-tech/ci-github-nodejs/.github/workflows/continuous-integration.yml@3ba26a82aae406c87bb99c80dfe46299fc808cbb # PR #624 (unreleased)
+    uses: hoverkraft-tech/ci-github-nodejs/.github/workflows/continuous-integration.yml@36be3d131d95b6a0987a8819b7846f52369b8aac # PR #624 (unreleased)
     permissions:
       contents: read
       id-token: write
@@ -59,7 +58,6 @@ jobs:
         {
           "artifact": ["dist"]
         }
-      lint: '{"lint-results":"lint.sarif\nastro-report.txt\nhumanize-report-checkstyle.xml"}'
 
   reports:
     needs:
@@ -67,7 +65,7 @@ jobs:
       - continuous-integration-actions
       - continuous-integration
     if: always()
-    uses: hoverkraft-tech/ci-github-common/.github/workflows/publish-ci-reports.yml@23aa1846c8c6d829f321984b6d0252ebc36b01ee # PR #683 (unreleased)
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/publish-ci-reports.yml@d2ffd56d454d76f14fef75ec9a3feeb0fb94843e # PR #683 (unreleased)
     permissions:
       actions: read
       contents: read
@@ -86,7 +84,7 @@ jobs:
       - continuous-integration-actions
       - continuous-integration
       - reports
-    uses: hoverkraft-tech/ci-github-common/.github/workflows/check-jobs.yml@cb86863a77462f8837b38ad542b49ab36a825a85 # PR #683 (unreleased)
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/check-jobs.yml@d2ffd56d454d76f14fef75ec9a3feeb0fb94843e # PR #683 (unreleased)
     permissions: {}
     with:
       job-results: ${{ toJSON(needs) }}
