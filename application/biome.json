@@ -4,6 +4,6 @@
   "extends": ["../biome.json"],
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!!**/.astro", "!!**/coverage", "!!**/dist", "!!src/assets/images/brand/logo/*.svg"]
+    "includes": ["**", "!!**/.astro", "!!**/coverage", "!!**/dist"]
   }
 }
