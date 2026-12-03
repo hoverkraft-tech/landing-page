@@ -10,11 +10,18 @@ publishes annotations, a summary with expandable details, and one updated PR
 comment. Coverage uses GitHub Code Quality when available, with the comment as
 fallback. Packages do not publish competing comments.
 
-The separate `CI complete` job waits for every required CI job and reporting.
+The separate `CI complete` job depends on the `checks` group and `reports`.
+The group exports every producer result automatically, including newly added jobs.
 It fails on failed, cancelled or unexpectedly skipped jobs. Report publication
 can succeed while reporting failed tests; the producer and `CI complete` remain
 failed. Require the resulting `CI complete / Check jobs` check for merging instead of treating the reporting
 workflow as the overall CI verdict.
 
-When adding a required CI job, include it in the dependencies of both `reports`
-and `complete` in [shared CI](../../.github/workflows/__shared-ci.yml).
+Add new checks to the [checks workflow](../../.github/workflows/__checks.yml).
+The publication and gate dependencies in [shared CI](../../.github/workflows/__shared-ci.yml)
+stay unchanged.
+
+Internal action packages use the native Node test preset. The site keeps its
+custom test script so browser setup runs before Vitest; reporting options live in
+`application/vitest.config.ts`. Its mixed lint checks use named package scripts
+and `run-s --continue-on-error`, which runs every check and fails if any fails.

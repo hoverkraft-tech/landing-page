@@ -1,0 +1,63 @@
+name: Internal - CI checks
+
+on:
+  workflow_call:
+    outputs:
+      job-results:
+        description: Every check result, supplied automatically by GitHub.
+        value: ${{ toJSON(jobs) }}
+      build-artifact-id:
+        description: "The build artifact ID"
+        value: ${{ jobs.continuous-integration.outputs.build-artifact-id }}
+
+permissions: {}
+
+jobs:
+  lint:
+    name: linter
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/linter.yml@a4afe51a04cd4fcb7189f0f6e91ec479649af06f # PR #683 (unreleased)
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+      packages: read
+      pull-requests: write
+      security-events: write
+      statuses: write
+
+  continuous-integration-actions:
+    uses: hoverkraft-tech/ci-github-nodejs/.github/workflows/continuous-integration.yml@814c071e3bbd7a44c24cd331502e0dca585607c3 # PR #624 (unreleased)
+    permissions:
+      contents: read
+      id-token: write
+      packages: read
+      pull-requests: write
+      security-events: write
+      actions: read
+    strategy:
+      matrix:
+        working-directory:
+          - .github/actions/generate-blog-post
+          - .github/actions/generate-brand-content
+          - .github/actions/validate-manifest
+    with:
+      working-directory: ${{ matrix.working-directory }}
+      build: ""
+      lint: ""
+      dependency-review: false
+
+  continuous-integration:
+    uses: hoverkraft-tech/ci-github-nodejs/.github/workflows/continuous-integration.yml@814c071e3bbd7a44c24cd331502e0dca585607c3 # PR #624 (unreleased)
+    permissions:
+      contents: read
+      id-token: write
+      packages: read
+      pull-requests: write
+      security-events: write
+      actions: read
+    with:
+      working-directory: application
+      build: |
+        {
+          "artifact": ["dist"]
+        }

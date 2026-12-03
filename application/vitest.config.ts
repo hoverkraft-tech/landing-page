@@ -6,6 +6,7 @@ import react from '@astrojs/react';
 import { defineConfig, mergeConfig } from 'vitest/config';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const reportDirectory = process.env.CI_REPORTS_DIR || '.reports';
 
 import { getViteConfig } from 'astro/config';
 
@@ -33,9 +34,14 @@ export default defineConfig(async (env) =>
       include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
       exclude: ['src/test/maturity-print-*.test.ts'],
       environment: 'node',
+      reporters: env.mode === 'ci' ? ['default', 'json'] : ['default'],
+      outputFile: { json: path.join(reportDirectory, 'results.json') },
       coverage: {
-        enabled: false,
+        enabled: env.mode === 'ci' && process.env.CI_TEST_COVERAGE !== 'false',
         provider: 'v8',
+        reporter: ['text'],
+        reportsDirectory: path.join(reportDirectory, 'coverage'),
+        reportOnFailure: true,
         include: [
           'src/utils/permalinks.ts',
           'src/utils/utils.ts',
