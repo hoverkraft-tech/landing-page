@@ -38,9 +38,9 @@ build: ## Build libs and applications
 
 test: ## Run tests
 	npm --prefix application run test:ci
-	npm --prefix .github/actions/generate-blog-post run test:ci
-	npm --prefix .github/actions/generate-brand-content run test:ci
-	npm --prefix .github/actions/validate-manifest run test:ci
+	npm --prefix .github/actions/generate-blog-post run test -- --experimental-test-coverage
+	npm --prefix .github/actions/generate-brand-content run test -- --experimental-test-coverage
+	npm --prefix .github/actions/validate-manifest run test -- --experimental-test-coverage
 
 ci: ## Run tests in CI mode
 	$(MAKE) setup
