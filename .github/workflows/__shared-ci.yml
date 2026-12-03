@@ -24,7 +24,7 @@ jobs:
   reports:
     needs: checks
     if: always()
-    uses: hoverkraft-tech/ci-github-common/.github/workflows/publish-ci-reports.yml@a4afe51a04cd4fcb7189f0f6e91ec479649af06f # PR #683 (unreleased)
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/publish-ci-reports.yml@a57403ecded4ed077dc24a6574953f7c46e69224 # PR #683 (unreleased)
     permissions:
       actions: read
       contents: read
