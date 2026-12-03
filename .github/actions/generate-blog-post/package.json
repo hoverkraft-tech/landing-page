@@ -4,7 +4,7 @@
   "description": "GitHub Action to generate bilingual blog posts from release data",
   "main": "index.js",
   "scripts": {
-    "test": "node --test __tests__/*.test.js",
+    "test": "node --test",
     "test:watch": "node --test --watch __tests__/*.test.js"
   },
   "keywords": [
