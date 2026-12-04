@@ -23,5 +23,6 @@ stay unchanged.
 
 Internal action packages use the native Node test preset. The site keeps its
 custom test script so browser setup runs before Vitest; reporting options live in
-`application/vitest.config.ts`. Its mixed lint checks use named package scripts
-and `run-s --continue-on-error`, which runs every check and fails if any fails.
+`application/vitest.config.ts`. Its lint job selects the shared Biome and Astro presets plus the
+`humanize:check` package script. Every check runs and retains its own diagnostics,
+even after another check fails.
