@@ -4,9 +4,9 @@
   "description": "GitHub Action to generate bilingual blog posts from release data",
   "main": "index.js",
   "scripts": {
-    "test": "node --test __tests__/*.test.js",
+    "test": "node --test",
     "test:watch": "node --test --watch __tests__/*.test.js",
-    "test:ci": "node --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test"
+    "test:coverage": "node --experimental-test-coverage --test"
   },
   "keywords": [
     "github-action",

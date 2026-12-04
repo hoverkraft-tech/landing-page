@@ -30,7 +30,9 @@ function parseArgs(argv) {
   const args = {
     root: DEFAULT_ROOT,
     mode: 'check', // 'check' | 'write'
-    reportFile: null,
+    reportFile: process.env.CI_REPORTS_DIR
+      ? path.join(process.env.CI_REPORTS_DIR, 'humanize-report-checkstyle.xml')
+      : null,
     verbose: false,
   };
 
