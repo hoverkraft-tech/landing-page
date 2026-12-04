@@ -5,6 +5,7 @@
   "description": "Generates TypeScript files for brand colors, mission, typography, and logos",
   "main": "index.js",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "test:coverage": "node --experimental-test-coverage --test"
   }
 }

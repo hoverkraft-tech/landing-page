@@ -26,7 +26,7 @@ jobs:
       statuses: write
 
   continuous-integration-actions:
-    uses: hoverkraft-tech/ci-github-nodejs/.github/workflows/continuous-integration.yml@a52b36c38477c7e8419c6e8ac582bc51df906228 # PR #624 (unreleased)
+    uses: hoverkraft-tech/ci-github-nodejs/.github/workflows/continuous-integration.yml@d280b8aca959ae12e6580703ac4afa0b6d12aef6 # PR #624 (unreleased)
     permissions:
       contents: read
       id-token: write
@@ -44,10 +44,11 @@ jobs:
       working-directory: ${{ matrix.working-directory }}
       build: ""
       lint: ""
+      # The application CI reviews every changed dependency manifest in this PR.
       dependency-review: false
 
   continuous-integration:
-    uses: hoverkraft-tech/ci-github-nodejs/.github/workflows/continuous-integration.yml@a52b36c38477c7e8419c6e8ac582bc51df906228 # PR #624 (unreleased)
+    uses: hoverkraft-tech/ci-github-nodejs/.github/workflows/continuous-integration.yml@d280b8aca959ae12e6580703ac4afa0b6d12aef6 # PR #624 (unreleased)
     permissions:
       contents: read
       id-token: write
@@ -57,6 +58,7 @@ jobs:
       actions: read
     with:
       working-directory: application
+      lint: '{"engines":["biome","astro"],"command":"humanize:check"}'
       build: |
         {
           "artifact": ["dist"]

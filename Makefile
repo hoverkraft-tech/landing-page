@@ -1,4 +1,4 @@
-.PHONY: help
+.PHONY: help test test-coverage
 
 MAKEFLAGS += --silent
 .DEFAULT_GOAL := help
@@ -36,11 +36,17 @@ audit-fix: ## Run npm audit fix
 build: ## Build libs and applications
 	npm --prefix application run build
 
-test: ## Run tests
-	npm --prefix application run test:ci
-	npm --prefix .github/actions/generate-blog-post run test -- --experimental-test-coverage
-	npm --prefix .github/actions/generate-brand-content run test -- --experimental-test-coverage
-	npm --prefix .github/actions/validate-manifest run test -- --experimental-test-coverage
+test: ## Run tests without coverage instrumentation
+	npm --prefix application run test
+	npm --prefix .github/actions/generate-blog-post run test
+	npm --prefix .github/actions/generate-brand-content run test
+	npm --prefix .github/actions/validate-manifest run test
+
+test-coverage: ## Run tests with coverage
+	npm --prefix application run test:coverage
+	npm --prefix .github/actions/generate-blog-post run test:coverage
+	npm --prefix .github/actions/generate-brand-content run test:coverage
+	npm --prefix .github/actions/validate-manifest run test:coverage
 
 ci: ## Run tests in CI mode
 	$(MAKE) setup

@@ -31,17 +31,13 @@
     "lint:astro": "astro check",
     "lint:biome": "biome lint --error-on-warnings .",
     "lint:fix": "npm run humanize:fix && npm run lint:fix:biome",
-    "prelint:ci": "mkdir -p \"${CI_REPORTS_DIR:-.reports}\"",
-    "lint:ci": "run-s --continue-on-error lint:ci:*",
     "lint:fix:biome": "biome check --write --unsafe .",
     "pretest": "npm run setup:browser",
     "test": "vitest run",
     "pretest:browser": "npm run setup:browser",
     "test:browser": "vitest run src/test/*.browser.test.ts",
     "test:ci": "npm run test -- --mode ci",
-    "lint:ci:biome": "biome lint --error-on-warnings . --reporter=default --reporter=sarif --reporter-file=\"${CI_REPORTS_DIR:-.reports}/lint.sarif\"",
-    "lint:ci:astro": "bash -o pipefail -c 'astro check 2>&1 | tee \"${CI_REPORTS_DIR:-.reports}/astro-report.txt\"'",
-    "lint:ci:humanize": "node ./scripts/humanize-content.mjs --check --report-file \"${CI_REPORTS_DIR:-.reports}/humanize-report-checkstyle.xml\""
+    "test:coverage": "npm run test -- --coverage"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -80,7 +76,6 @@
     "humanize-ai-lib": "^1.1.0",
     "js-yaml": "^5.5.0",
     "mdast-util-to-string": "^4.0.0",
-    "npm-run-all2": "9.1.0",
     "reading-time": "^1.5.0",
     "sharp": "^0.35.5",
     "tailwind-merge": "^3.7.1",
