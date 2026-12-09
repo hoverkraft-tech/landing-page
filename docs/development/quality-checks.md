@@ -1,7 +1,9 @@
 # Quality checks
 
 Run `npm run lint` from `application/` for Biome, Astro diagnostics and content
-checks. CI also runs repository formatting, security checks, the build and tests.
+checks. Use `make test` for ordinary tests and `make test-coverage` for coverage
+across the application and action packages. The application preserves its browser
+setup hook for both commands. CI also runs repository formatting, security checks, the build and tests.
 
 Logo SVGs in `application/src/assets/images/brand/logo/` are imported unchanged
 from `hoverkraft-tech/branding` by the branding update workflow. These design-tool

@@ -19,7 +19,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": false,
+      "preset": "none",
       "correctness": {
         "noUnusedImports": "error",
         "noUnusedVariables": "error"
@@ -70,6 +70,14 @@
         "parser": {
           "allowComments": true,
           "allowTrailingCommas": true
+        }
+      }
+    },
+    {
+      "includes": ["**/*.svg"],
+      "html": {
+        "formatter": {
+          "whitespaceSensitivity": "strict"
         }
       }
     }

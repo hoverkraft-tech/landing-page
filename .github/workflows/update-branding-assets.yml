@@ -158,7 +158,7 @@ jobs:
           permission-pull-requests: write
 
       - name: Create pull request with updated assets
-        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@af0bdd6313bd49aaf4a8a7f0de005fb0db856b03 # 4.3.3
+        uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@ab5ca248ec48a35ec4dff02cb46bfab11b04acf1 # 6.0.1
         with:
           github-token: ${{ steps.generate-pull-request-token.outputs.token }}
           branch: branding-update-${{ steps.validate-manifest.outputs.version }}
