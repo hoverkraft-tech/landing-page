@@ -1,6 +1,5 @@
 {
   "name": "generate-brand-content",
-  "version": "1.0.0",
   "private": true,
   "description": "Generates TypeScript files for brand colors, mission, typography, and logos",
   "main": "index.js",

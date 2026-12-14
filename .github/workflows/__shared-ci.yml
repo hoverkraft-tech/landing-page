@@ -15,16 +15,13 @@ jobs:
     permissions:
       actions: read
       contents: read
-      issues: write
       packages: read
-      pull-requests: write
       security-events: write
       statuses: write
-      id-token: write
   reports:
     needs: checks
     if: always()
-    uses: hoverkraft-tech/ci-github-common/.github/workflows/publish-ci-reports.yml@ab5ca248ec48a35ec4dff02cb46bfab11b04acf1 # 6.0.1
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/publish-ci-reports.yml@d851f5469b2817379e43e1f56e4a771ef9f1114e # 7.0.1
     permissions:
       actions: read
       contents: read
@@ -40,7 +37,7 @@ jobs:
     needs:
       - checks
       - reports
-    uses: hoverkraft-tech/ci-github-common/.github/workflows/check-jobs.yml@ab5ca248ec48a35ec4dff02cb46bfab11b04acf1 # 6.0.1
+    uses: hoverkraft-tech/ci-github-common/.github/workflows/check-jobs.yml@d851f5469b2817379e43e1f56e4a771ef9f1114e # 7.0.1
     permissions: {}
     with:
       job-results: ${{ toJSON(needs) }}

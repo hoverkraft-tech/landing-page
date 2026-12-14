@@ -1,4 +1,4 @@
-.PHONY: help test test-coverage
+.PHONY: help setup start lint lint-fix audit-fix build test test-coverage ci linter-fix
 
 MAKEFLAGS += --silent
 .DEFAULT_GOAL := help
@@ -6,14 +6,12 @@ MAKEFLAGS += --silent
 help: ## Show help message
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make \033[36m\033[0m\n"} /^[$$()% a-zA-Z_-]+:.*?##/ { printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2 } /^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
 
-include .env
+PACKAGES := application $(dir $(wildcard .github/actions/*/package.json))
+LINTER_IMAGE := landing-page-linter:local
 
-setup: ## Prepare stack to run
-	npm --prefix application install
-	npm --prefix .github/actions/generate-blog-post install
-	npm --prefix .github/actions/generate-brand-content install
-	npm --prefix .github/actions/validate-manifest install
-	cd application && npx puppeteer browsers install chrome
+setup: ## Install locked dependencies and the test browser
+	set -e; for package in $(PACKAGES); do npm --prefix "$$package" ci; done
+	npm --prefix application run setup:browser
 
 start: ## Start application in dev mode
 	npm --prefix application run start
@@ -23,35 +21,23 @@ lint: ## Run linters
 	$(call run_linter,)
 
 lint-fix: ## Run linters
-	npm --prefix application run humanize:fix
 	npm --prefix application run lint:fix
 	$(MAKE) linter-fix
 
 audit-fix: ## Run npm audit fix
-	npm --prefix application audit fix || true
-	npm --prefix .github/actions/generate-blog-post audit fix || true
-	npm --prefix .github/actions/generate-brand-content audit fix || true
-	npm --prefix .github/actions/validate-manifest audit fix || true
+	set -e; for package in $(PACKAGES); do npm --prefix "$$package" audit fix; done
 
-build: ## Build libs and applications
+build: ## Build the application
 	npm --prefix application run build
 
 test: ## Run tests without coverage instrumentation
-	npm --prefix application run test
-	npm --prefix .github/actions/generate-blog-post run test
-	npm --prefix .github/actions/generate-brand-content run test
-	npm --prefix .github/actions/validate-manifest run test
+	set -e; for package in $(PACKAGES); do npm --prefix "$$package" test; done
 
 test-coverage: ## Run tests with coverage
-	npm --prefix application run test:coverage
-	npm --prefix .github/actions/generate-blog-post run test:coverage
-	npm --prefix .github/actions/generate-brand-content run test:coverage
-	npm --prefix .github/actions/validate-manifest run test:coverage
+	set -e; for package in $(PACKAGES); do npm --prefix "$$package" run test:coverage; done
 
-ci: ## Run tests in CI mode
-	$(MAKE) setup
-	$(MAKE) audit-fix
-	$(MAKE) lint-fix
+ci: setup ## Run local validation without rewriting tracked files
+	$(MAKE) lint
 	$(MAKE) build
 	$(MAKE) test
 
@@ -67,11 +53,11 @@ linter-fix: ## Execute linting and fix
 	)
 
 define run_linter
+	set -e; \
 	DEFAULT_WORKSPACE="$(CURDIR)"; \
-	LINTER_IMAGE="linter:latest"; \
 	VOLUME="$$DEFAULT_WORKSPACE:$$DEFAULT_WORKSPACE"; \
 	DEFAULT_BRANCH="$$(git -C "$$DEFAULT_WORKSPACE" rev-parse --abbrev-ref HEAD 2>/dev/null)"; \
-	docker build --platform=linux/amd64 --build-arg UID=$(shell id -u) --build-arg GID=$(shell id -g) --tag $$LINTER_IMAGE .; \
+	docker build --platform=linux/amd64 --build-arg UID=$(shell id -u) --build-arg GID=$(shell id -g) --tag $(LINTER_IMAGE) .; \
 	docker run \
 	--platform=linux/amd64 \
 	-v $$VOLUME \
@@ -81,7 +67,7 @@ define run_linter
 	-e USE_FIND_ALGORITHM=false \
 	-e FILTER_REGEX_INCLUDE="$(filter-out $@,$(MAKECMDGOALS))" \
 	$(1) \
-	$$LINTER_IMAGE
+	$(LINTER_IMAGE)
 endef
 
 define docker-compose
