@@ -1,11 +1,11 @@
 {
   "name": "@hoverkraft-tech/generate-blog-post-action",
-  "version": "1.0.0",
+  "private": true,
   "description": "GitHub Action to generate bilingual blog posts from release data",
   "main": "index.js",
   "scripts": {
     "test": "node --test",
-    "test:watch": "node --test --watch __tests__/*.test.js",
+    "test:watch": "node --test --watch",
     "test:coverage": "node --experimental-test-coverage --test"
   },
   "keywords": [

@@ -18,7 +18,6 @@ jobs:
       actions: read
       contents: read
       id-token: write
-      issues: write
       packages: read
       pull-requests: write
       security-events: write
@@ -44,7 +43,7 @@ jobs:
             .github/actions/**/action.yml
             .github/workflows/update-branding-assets.yml
 
-      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: generate-token
         with:
           client-id: ${{ vars.CI_BOT_APP_CLIENT_ID }}
@@ -53,7 +52,7 @@ jobs:
           permission-pull-requests: write
           permission-workflows: write
 
-      - uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@ab5ca248ec48a35ec4dff02cb46bfab11b04acf1 # 6.0.1
+      - uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@d851f5469b2817379e43e1f56e4a771ef9f1114e # 7.0.1
         with:
           github-token: ${{ steps.generate-token.outputs.token }}
           branch: docs/action-documentation-update
