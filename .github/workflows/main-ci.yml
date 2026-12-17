@@ -52,7 +52,7 @@ jobs:
           permission-pull-requests: write
           permission-workflows: write
 
-      - uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@d851f5469b2817379e43e1f56e4a771ef9f1114e # 7.0.1
+      - uses: hoverkraft-tech/ci-github-common/actions/create-and-merge-pull-request@8a59f38999bcf4993b2edcaa43522d5d3d39078f # 7.0.2
         with:
           github-token: ${{ steps.generate-token.outputs.token }}
           branch: docs/action-documentation-update
@@ -78,7 +78,7 @@ jobs:
       url: ${{ steps.deployment.outputs.url }}
     steps:
       - id: deployment
-        uses: hoverkraft-tech/ci-github-publish/actions/deploy/github-pages@9ab156fa0791c10ab8f27f50c28c69bdb664bdcc # 3.1.4
+        uses: hoverkraft-tech/ci-github-publish/actions/deploy/github-pages@9bdc7cb1abaa42bed6ecd66f48a742a22169a06a # 3.1.6
         with:
           build-path: application/dist
           build-artifact-id: ${{ needs.ci.outputs.build-artifact-id }}
