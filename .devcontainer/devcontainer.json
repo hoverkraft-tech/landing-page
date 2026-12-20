@@ -43,15 +43,15 @@
         "servers": {
           "playwright": {
             "command": "npx",
-            "args": ["@playwright/mcp@latest"]
+            "args": ["@playwright/mcp@0.0.88"]
           },
           "lighthouse": {
             "command": "npx",
-            "args": ["lighthouse-mcp"]
+            "args": ["lighthouse-mcp@0.1.23"]
           },
           "image-generator-gpt-image": {
             "command": "npx",
-            "args": ["imagegen-mcp-server"],
+            "args": ["imagegen-mcp-server@0.1.9"],
             "env": {
               "OPENAI_API_KEY": "OPENAI_API_KEY",
               "OPENAI_IMAGE_MODEL": "gpt-image-1.5"

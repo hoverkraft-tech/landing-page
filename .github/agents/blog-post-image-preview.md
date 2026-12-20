@@ -32,7 +32,7 @@ mcp-servers:
   image-generator-gpt-image:
     type: "local"
     command: "npx"
-    args: ["-y", "imagegen-mcp-server"]
+    args: ["-y", "imagegen-mcp-server@0.1.9"]
     tools: ["image.generate.openai"]
     env:
       "OPENAI_API_KEY": "OPENAI_API_KEY"

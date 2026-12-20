@@ -31,3 +31,22 @@ commands; source code and other SVGs remain checked.
 
 Keep logo changes in the branding source. Do not reformat imported exports to
 satisfy the source-code formatter: the next branding update replaces them.
+
+## Dependency updates
+
+[Dependabot](../../.github/dependabot.yml) updates npm dependencies, GitHub
+Actions, Dockerfile images and dev container features. Puppeteer is the npm
+exception. [Renovate](../../.github/renovate.json) updates it together with
+its exact `allowScripts` permission. Check that the approved version matches
+the lockfile before merging.
+
+Renovate groups the Node.js LTS major across the five `.node-version` files,
+the application engine, dev container and sandbox. It tracks npm releases
+bundled with Node.js LTS and keeps both requirements in the readme in sync.
+It also updates npm overrides, the dev container base image and pinned MCP
+servers.
+
+The [Renovate workflow](../../.github/workflows/__renovate.yml) runs weekly
+and supports manual runs from GitHub Actions. It uses the repository's CI bot
+and waits seven days for releases with a publication timestamp. Review the
+proposed updates in the dependency dashboard and their pull requests.
