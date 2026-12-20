@@ -97,6 +97,6 @@
     }
   },
   "allowScripts": {
-    "puppeteer@26.3.0": true
+    "puppeteer": false
   }
 }

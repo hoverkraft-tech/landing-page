@@ -31,18 +31,16 @@ satisfy the source-code formatter: the next branding update replaces them.
 ## Dependency updates
 
 [Dependabot](../../.github/dependabot.yml) updates npm dependencies, GitHub
-Actions, Dockerfile images and dev container features. TypeScript major updates
-are paused until the checker can enforce Astro warnings on the next major.
+Actions, Dockerfile images and dev container features. When reviewing a
+TypeScript upgrade, verify that the Astro check still fails on warnings.
+For Puppeteer, the build and test hooks install the matching Chrome version
+with `npm run setup:browser`. No version-specific install permission is needed.
 
-[Renovate](../../.github/renovate.json) updates Puppeteer together with its
-exact `allowScripts` permission. Check that the approved version matches the
-lockfile before merging.
-
-Renovate groups the Node.js LTS major across the five `.node-version` files,
-the application engine, dev container and sandbox. It tracks npm releases
-bundled with Node.js LTS and keeps both requirements in the readme in sync.
-It also updates npm overrides, the dev container base image and pinned MCP
-servers.
+[Renovate](../../.github/renovate.json) groups the Node.js LTS major across
+the five `.node-version` files, the application engine, dev container and
+sandbox. It tracks npm releases bundled with Node.js LTS and keeps both
+requirements in the readme in sync. It also updates npm overrides, the dev
+container base image and pinned MCP servers.
 
 The [Renovate workflow](../../.github/workflows/__renovate.yml) runs weekly
 and supports manual runs from GitHub Actions. It uses the repository's CI bot
