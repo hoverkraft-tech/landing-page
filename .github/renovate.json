@@ -37,14 +37,6 @@
       "rangeStrategy": "bump"
     },
     {
-      "description": "Keep the install permission scoped to the locked Puppeteer release.",
-      "matchPackageNames": ["puppeteer"],
-      "enabled": true,
-      "rangeStrategy": "bump",
-      "groupName": "Puppeteer",
-      "separateMajorMinor": false
-    },
-    {
       "matchManagers": ["devcontainer"],
       "matchDepTypes": ["image"],
       "enabled": true,
@@ -76,13 +68,6 @@
       "matchStrings": ["- npm (?<currentValue>\\d+\\.\\d+\\.\\d+)\\+"],
       "depNameTemplate": "npm",
       "depTypeTemplate": "engines",
-      "datasourceTemplate": "npm"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/^application/package\\.json$/"],
-      "matchStrings": ["\"puppeteer@(?<currentValue>\\d+\\.\\d+\\.\\d+)\":\\s*true"],
-      "depNameTemplate": "puppeteer",
       "datasourceTemplate": "npm"
     },
     {
