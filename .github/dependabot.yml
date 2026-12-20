@@ -10,6 +10,9 @@ updates:
       - "application/"
       - ".github/actions/**/*"
     versioning-strategy: increase
+    # Renovate updates Puppeteer and its exact allowScripts entry in one PR.
+    ignore:
+      - dependency-name: puppeteer
     cooldown:
       default-days: 7
     schedule:

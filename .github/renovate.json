@@ -1,0 +1,100 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "enabledManagers": ["nodenv", "npm", "devcontainer", "custom.regex"],
+  "semanticCommits": "enabled",
+  "semanticCommitType": "build",
+  "semanticCommitScope": "deps",
+  "minimumReleaseAge": "7 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "packageRules": [
+    {
+      "description": "Leave npm dependencies and dev container features to Dependabot.",
+      "matchPackageNames": ["*"],
+      "enabled": false
+    },
+    {
+      "description": "Keep all Node.js selectors on the same LTS major.",
+      "matchDatasources": ["node-version"],
+      "enabled": true,
+      "groupName": "Node.js runtime",
+      "rangeStrategy": "replace"
+    },
+    {
+      "description": "Track the npm versions shipped with Node.js LTS.",
+      "matchPackageNames": ["npm"],
+      "matchDepTypes": ["engines"],
+      "enabled": true,
+      "overrideDatasource": "custom.bundled-npm",
+      "rangeStrategy": "bump",
+      "groupName": "npm minimum",
+      "separateMajorMinor": false
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["overrides"],
+      "enabled": true,
+      "rangeStrategy": "bump"
+    },
+    {
+      "description": "Keep the install permission scoped to the locked Puppeteer release.",
+      "matchPackageNames": ["puppeteer"],
+      "enabled": true,
+      "rangeStrategy": "bump",
+      "groupName": "Puppeteer",
+      "separateMajorMinor": false
+    },
+    {
+      "matchManagers": ["devcontainer"],
+      "matchDepTypes": ["image"],
+      "enabled": true,
+      "pinDigests": true
+    },
+    {
+      "matchManagers": ["custom.regex"],
+      "matchPackageNames": ["@playwright/mcp", "lighthouse-mcp", "imagegen-mcp-server"],
+      "enabled": true
+    }
+  ],
+  "customDatasources": {
+    "bundled-npm": {
+      "defaultRegistryUrlTemplate": "https://nodejs.org/dist/index.json",
+      "transformTemplates": ["{\"releases\": $[lts and npm].{\"version\": npm, \"releaseTimestamp\": date}}"]
+    }
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^application/sandbox\\.config\\.json$/", "/^README\\.md$/"],
+      "matchStrings": ["\"node\":\\s*\"(?<currentValue>\\d+)\"", "- Node\\.js (?<currentValue>\\d+)\\.x"],
+      "depNameTemplate": "node",
+      "datasourceTemplate": "node-version"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^README\\.md$/"],
+      "matchStrings": ["- npm (?<currentValue>\\d+\\.\\d+\\.\\d+)\\+"],
+      "depNameTemplate": "npm",
+      "depTypeTemplate": "engines",
+      "datasourceTemplate": "npm"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^application/package\\.json$/"],
+      "matchStrings": ["\"puppeteer@(?<currentValue>\\d+\\.\\d+\\.\\d+)\":\\s*true"],
+      "depNameTemplate": "puppeteer",
+      "datasourceTemplate": "npm"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.devcontainer/devcontainer\\.json$/",
+        "/^\\.github/agents/blog-post-image-preview\\.md$/"
+      ],
+      "matchStrings": [
+        "\"(?<depName>@playwright/mcp|lighthouse-mcp|imagegen-mcp-server)@(?<currentValue>\\d+\\.\\d+\\.\\d+)\""
+      ],
+      "datasourceTemplate": "npm"
+    }
+  ]
+}
