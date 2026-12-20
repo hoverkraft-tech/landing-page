@@ -5,7 +5,9 @@
     "ghcr.io/devcontainers/features/common-utils:2": {
       "configureZshAsDefaultShell": true
     },
-    "ghcr.io/devcontainers/features/node:2": {},
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": "26"
+    },
     "ghcr.io/devcontainers/features/docker-in-docker:4": {
       "moby": false
     },
