@@ -69,13 +69,6 @@ async function openBuilder(route: string): Promise<PlatformWorkflowContent> {
   return page.$eval('[data-builder-content]', (element) => JSON.parse(element.textContent ?? '{}'));
 }
 
-async function click(selector: string) {
-  await page.$eval(selector, (element) =>
-    element.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' })
-  );
-  await page.locator(selector).click();
-}
-
 async function placedTechnologies() {
   return page.$$eval('[data-placed-technology]:not([hidden])', (elements) =>
     elements
@@ -107,7 +100,7 @@ describe.each([
 
   it('builds from scratch with the keyboard, removes tools and applies presets', async () => {
     const content = await openBuilder(route);
-    await click('[data-builder-clear]');
+    await page.locator('[data-builder-clear]').click();
     expect(await placedTechnologies()).toEqual([]);
     for (const stage of content.stages) {
       const technology = stage.technologies[0].id;
@@ -116,11 +109,11 @@ describe.each([
       await page.focus(`[data-add-technology="${technology}"][data-stage="${stage.id}"]`);
       await page.keyboard.press('Space');
       expect(await placedTechnologies()).toContain(`${stage.id}:${technology}`);
-      await click(`[data-remove-technology="${technology}"][data-stage="${stage.id}"]`);
+      await page.locator(`[data-remove-technology="${technology}"][data-stage="${stage.id}"]`).click();
       expect(await placedTechnologies()).not.toContain(`${stage.id}:${technology}`);
     }
     for (const preset of content.approaches) {
-      await click(`[data-builder-preset="${preset.id}"]`);
+      await page.locator(`[data-builder-preset="${preset.id}"]`).click();
       expect(await placedTechnologies()).toEqual(
         content.stages
           .flatMap((stage) => stage.approaches[preset.id].technologyIds.map((id) => `${stage.id}:${id}`))
@@ -137,7 +130,7 @@ describe.each([
   it('opens a connection with its endpoints and restores focus when closed', async () => {
     const { stages } = await openBuilder(route);
     const connection = `[data-builder-connection="${stages[0].id}"]`;
-    await click(connection);
+    await page.locator(connection).click();
     expect(await page.$eval('[data-connection-detail]', (element) => element.hasAttribute('hidden'))).toBe(false);
     for (const [endpoint, stage] of [
       ['source', stages[0]],
@@ -163,21 +156,21 @@ describe.each([
 
   it('keeps the architecture usable on mobile and across theme changes', async () => {
     await openBuilder(route);
-    await click('[data-builder-preset="managed"]');
+    await page.locator('[data-builder-preset="managed"]').click();
     const selection = await placedTechnologies();
     const initialBackground = await page.$eval(
       '.builder-library',
       (element) => getComputedStyle(element).backgroundColor
     );
     const initialDark = await page.$eval('html', (element) => element.classList.contains('dark'));
-    await click('[data-aw-toggle-color-scheme]');
+    await page.locator('[data-aw-toggle-color-scheme]').click();
     await page.waitForFunction((dark) => document.documentElement.classList.contains('dark') !== dark, {}, initialDark);
     expect(await page.$eval('.builder-library', (element) => getComputedStyle(element).backgroundColor)).not.toBe(
       initialBackground
     );
     expect(await placedTechnologies()).toEqual(selection);
     await page.setViewport({ width: 360, height: 800 });
-    await click('[data-builder-clear]');
+    await page.locator('[data-builder-clear]').click();
     expect(await placedTechnologies()).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     await page.reload({ waitUntil: 'domcontentloaded' });
@@ -213,19 +206,19 @@ it('reinitializes the builder after client navigation', async () => {
   const { stages } = await openBuilder('/en/platform-builder');
   await page.evaluate(() => Object.assign(window, { builderNavigationCheck: true }));
   await page.setViewport({ width: 1024, height: 1000 });
-  await click('[data-aw-toggle-menu]');
-  await click('#header nav li ul a[href^="/en/offers"]');
+  await page.locator('[data-aw-toggle-menu]').click();
+  await page.locator('#header nav li ul a[href^="/en/offers"]').click();
   await page.waitForFunction(() => location.pathname.startsWith('/en/offers'));
   await page.waitForFunction(() => !document.documentElement.hasAttribute('data-astro-transition'));
   await page.evaluate(() => history.back());
   await page.waitForSelector('[data-platform-builder][data-enhanced="true"]');
   await page.waitForFunction(() => !document.documentElement.hasAttribute('data-astro-transition'));
   expect(await page.evaluate(() => Reflect.get(window, 'builderNavigationCheck'))).toBe(true);
-  await click('[data-builder-clear]');
+  await page.locator('[data-builder-clear]').click();
   const stage = stages[0];
   const technology = stage.technologies[0].id;
-  await click(`[data-builder-stage="${stage.id}"]`);
-  await click(`[data-add-technology="${technology}"][data-stage="${stage.id}"]`);
+  await page.locator(`[data-builder-stage="${stage.id}"]`).click();
+  await page.locator(`[data-add-technology="${technology}"][data-stage="${stage.id}"]`).click();
   expect(await placedTechnologies()).toEqual([`${stage.id}:${technology}`]);
 }, 30_000);
 

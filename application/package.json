@@ -13,14 +13,15 @@
   },
   "type": "module",
   "engines": {
-    "node": ">=22.12.0"
+    "node": "^22.23.4 || ^24.0.0 || >=26.0.0",
+    "npm": ">=10.8.2"
   },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev --host",
     "setup:browser": "puppeteer browsers install chrome",
     "prebuild": "npm run setup:browser && node ./scripts/generate-downloadable-assets/index.mjs prepare",
-    "build": "astro check && astro build",
+    "build": "npm run lint:astro && astro build",
     "postbuild": "node ./scripts/generate-downloadable-assets/index.mjs finalize",
     "preview": "astro preview",
     "astro": "ASTRO_TELEMETRY_DISABLED=1 astro",
@@ -28,8 +29,9 @@
     "humanize:fix": "node ./scripts/humanize-content.mjs --write",
     "format": "biome format --write .",
     "lint": "npm run lint:biome && npm run lint:astro && npm run humanize:check",
-    "lint:astro": "astro check",
+    "lint:astro": "astro sync && tsc --noEmit --runExternalCode",
     "lint:biome": "biome lint --error-on-warnings .",
+    "lint:ci": "bash ./scripts/lint-ci.sh",
     "lint:fix": "npm run humanize:fix && npm run lint:fix:biome",
     "lint:fix:biome": "biome check --write --unsafe .",
     "pretest": "npm run setup:browser",
@@ -42,63 +44,61 @@
   "dependencies": {
     "@astrojs/react": "^7.1.10",
     "@astrojs/rss": "^4.0.20",
-    "@astrojs/sitemap": "^3.7.7",
-    "@fontsource-variable/inter": "^5.3.1",
-    "@fontsource/roboto-mono": "^5.3.0",
-    "@iconify-json/tabler": "^1.2.46",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/roboto-mono": "^5.3.1",
+    "@iconify-json/tabler": "^1.2.53",
     "archiver": "^8.0.0",
-    "astro": "^7.5.0",
+    "astro": "^7.5.2",
     "astro-embed": "^0.14.0",
     "astro-icon": "^1.2.0",
     "limax": "^4.2.3",
     "lodash.merge": "^4.6.2",
-    "marked": "^18.2.1",
-    "puppeteer": "^25.18.1",
+    "marked": "^18.4.2",
+    "puppeteer": "^26.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "unpic": "^4.2.2"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
+    "@astrojs/astro2tsx": "^0.1.6",
     "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/partytown": "^2.1.9",
-    "@biomejs/biome": "^2.6.8",
+    "@astrojs/ts-content-mapper": "^0.2.1",
+    "@biomejs/biome": "^2.6.11",
     "@iconify-json/flat-color-icons": "^1.2.3",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "@types/archiver": "^8.0.0",
-    "@types/js-yaml": "^4.0.9",
     "@types/lodash.merge": "^4.6.9",
     "@types/mdx": "^2.0.14",
-    "@vitest/coverage-v8": "^5.1.1",
-    "astro-compress": "^2.4.3",
+    "@vitest/coverage-v8": "^5.1.2",
+    "astro-compress": "^2.4.4",
     "humanize-ai-lib": "^1.1.0",
-    "js-yaml": "^5.5.0",
+    "js-yaml": "^5.6.1",
     "mdast-util-to-string": "^4.0.0",
     "reading-time": "^1.5.0",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "unist-util-visit": "^5.2.0",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "overrides": {
-    "esbuild": "0.28.2",
     "svgo": {
       ".": "4.1.0",
       "css-what": "^8.1.0"
     },
     "readdir-glob": {
-      "minimatch": "^11.0.9"
+      "minimatch": "^11.0.19"
     },
     "@tailwindcss/typography": {
-      "postcss-selector-parser": "6.1.6"
+      "postcss-selector-parser": "7.2.1"
     }
   },
   "allowScripts": {
-    "esbuild@0.28.2": true,
-    "puppeteer@25.18.1": true
+    "puppeteer@26.3.0": true
   }
 }

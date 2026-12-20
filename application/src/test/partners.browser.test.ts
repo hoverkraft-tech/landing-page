@@ -68,13 +68,6 @@ async function openCatalog(route: string): Promise<CatalogClientContent> {
   return page.$eval('[data-catalog-content]', (element) => JSON.parse(element.textContent ?? '{}'));
 }
 
-async function click(selector: string) {
-  await page.$eval(selector, (element) =>
-    element.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' })
-  );
-  await page.locator(selector).click();
-}
-
 async function selectedCollection(): Promise<string | null> {
   return page.$eval('[data-catalog-tab][aria-selected="true"]', (element) => element.getAttribute('data-catalog-tab'));
 }
@@ -122,7 +115,7 @@ describe.each([
     ).toEqual({ fr: '/partenaires', en: '/en/partners' });
     expect(await visibleEntryIds('partners')).toEqual(['blackswift']);
     expect(await visibleEntryIds('credentials')).toEqual([]);
-    await click('[data-catalog-tab="credentials"]');
+    await page.locator('[data-catalog-tab="credentials"]').click();
     expect(await visibleEntryIds('partners')).toEqual([]);
     expect(await visibleEntryIds('credentials')).toEqual(['github-verified-creator']);
     expect(content.catalog.credentials.map(({ id, issuer }) => ({ id, issuer }))).toEqual([
@@ -159,10 +152,10 @@ describe.each([
       ).toBe(false);
     }
     expect(page.url()).toBe(initialUrl);
-    await click('[data-browse="credentials"]');
+    await page.locator('[data-browse="credentials"]').click();
     expect(await selectedCollection()).toBe('credentials');
     expect(await visibleEntryIds('credentials')).toEqual(['github-verified-creator']);
-    await click('[data-browse="partners"]');
+    await page.locator('[data-browse="partners"]').click();
     expect(await selectedCollection()).toBe('partners');
   });
 
@@ -183,14 +176,14 @@ describe.each([
     await waitForDetailsClosed();
     await page.waitForFunction(() => !location.hash.startsWith('#fiche/'));
     expect(await page.$eval(trigger, (element) => document.activeElement === element)).toBe(true);
-    await click(trigger);
+    await page.locator(trigger).click();
     await waitForDetails('blackswift');
     await page.evaluate(() => history.back());
     await waitForDetailsClosed();
     expect(new URL(page.url()).pathname).toBe(route);
     await page.evaluate(() => history.forward());
     await waitForDetails('blackswift');
-    await click('[data-close-entry]');
+    await page.locator('[data-close-entry]').click();
     await waitForDetailsClosed();
     await page.waitForFunction(() => !location.hash.startsWith('#fiche/'));
     expect(await page.$eval(trigger, (element) => document.activeElement === element)).toBe(true);
@@ -219,13 +212,13 @@ describe.each([
 
   it('retains the selected collection across theme changes and fits a 320px screen', async () => {
     await openCatalog(route);
-    await click('[data-catalog-tab="credentials"]');
+    await page.locator('[data-catalog-tab="credentials"]').click();
     const initialDark = await page.$eval('html', (element) => element.classList.contains('dark'));
     const initialCardColor = await page.$eval(
       '[data-entry-id="github-verified-creator"]',
       (element) => getComputedStyle(element).color
     );
-    await click('[data-aw-toggle-color-scheme]');
+    await page.locator('[data-aw-toggle-color-scheme]').click();
     await page.waitForFunction((dark) => document.documentElement.classList.contains('dark') !== dark, {}, initialDark);
     expect(await selectedCollection()).toBe('credentials');
     expect(
@@ -236,9 +229,9 @@ describe.each([
       ['partners', 'blackswift'],
       ['credentials', 'github-verified-creator'],
     ] as const) {
-      await click(`[data-catalog-tab="${collection}"]`);
+      await page.locator(`[data-catalog-tab="${collection}"]`).click();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-      await click(`[data-open-entry="${entry}"]`);
+      await page.locator(`[data-open-entry="${entry}"]`).click();
       await waitForDetails(entry);
       expect(
         await page.$eval('[data-entry-dialog]', (dialog) => {
@@ -283,17 +276,17 @@ it('reinitializes the catalog after Astro navigation and return', async () => {
   await openCatalog('/en/partners');
   await page.evaluate(() => Object.assign(window, { partnersNavigationCheck: true }));
   await page.setViewport({ width: 1024, height: 1000 });
-  await click('[data-aw-toggle-menu]');
-  await click('#header nav li ul a[href^="/en/offers"]');
+  await page.locator('[data-aw-toggle-menu]').click();
+  await page.locator('#header nav li ul a[href^="/en/offers"]').click();
   await page.waitForFunction(() => location.pathname.startsWith('/en/offers'));
   await page.waitForFunction(() => !document.documentElement.hasAttribute('data-astro-transition'));
   await page.evaluate(() => history.back());
   await page.waitForSelector('[data-partners-catalog][data-enhanced="true"]');
   await page.waitForFunction(() => !document.documentElement.hasAttribute('data-astro-transition'));
   expect(await page.evaluate(() => Reflect.get(window, 'partnersNavigationCheck'))).toBe(true);
-  await click('[data-catalog-tab="credentials"]');
+  await page.locator('[data-catalog-tab="credentials"]').click();
   expect(await visibleEntryIds('credentials')).toEqual(['github-verified-creator']);
-  await click('[data-open-entry="github-verified-creator"]');
+  await page.locator('[data-open-entry="github-verified-creator"]').click();
   await waitForDetails('github-verified-creator');
   await page.keyboard.press('Escape');
   await waitForDetailsClosed();
