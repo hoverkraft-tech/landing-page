@@ -50,5 +50,5 @@ jobs:
     with:
       working-directory: application
       code-ql: javascript-typescript
-      lint: '{"engines":["biome"],"command":"lint:ci"}'
+      lint: '{"engines":["biome","astro"],"command":"humanize:check"}'
       build: '{"artifact":"dist"}'

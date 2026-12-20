@@ -10,9 +10,12 @@ updates:
       - "application/"
       - ".github/actions/**/*"
     versioning-strategy: increase
-    # Renovate updates Puppeteer and its exact allowScripts entry in one PR.
     ignore:
+      # Renovate updates Puppeteer and its exact allowScripts entry in one PR.
       - dependency-name: puppeteer
+      # Revisit once TypeScript 7 can enforce Astro compiler warnings in CI.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     cooldown:
       default-days: 7
     schedule:

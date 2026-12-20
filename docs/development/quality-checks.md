@@ -1,19 +1,15 @@
 # Quality checks
 
-Run `npm run lint` from `application/` for Biome, type checks and content
+Run `npm run lint` from `application/` for Biome, Astro diagnostics and content
 checks. Use `make test` for ordinary tests and `make test-coverage` for coverage
 across the application and action packages. The application preserves its browser
 setup hook for both commands. `make ci` installs locked dependencies, runs the
 linters, builds the site and tests all packages. Run `make lint-fix` or
 `make audit-fix` separately to change files.
 
-Run `npm run lint:astro` in `application/` to check types independently. It runs
-`astro sync` to generate project types, then `tsc --noEmit --runExternalCode`.
-TypeScript 7.1 uses Astro's experimental
-[content mapper](https://github.com/withastro/astro/tree/main/packages/language-tools/ts-content-mapper)
-to check frontmatter, templates and browser scripts in `.astro` files. The flag
-allows TypeScript to execute the mapper configured in `tsconfig.json`. Only run
-it in a trusted checkout. [CI also checks compiler warnings](ci-reports.md).
+Run `npm run lint:astro` in `application/` for Astro diagnostics alone.
+To fail on warnings as [CI](ci-reports.md) does, run
+`npm run lint:astro -- --minimumFailingSeverity warning`.
 
 When adding a JavaScript action under `.github/actions/`, include its directory
 in the [CI matrix](../../.github/workflows/__checks.yml). Local Make targets
@@ -35,10 +31,12 @@ satisfy the source-code formatter: the next branding update replaces them.
 ## Dependency updates
 
 [Dependabot](../../.github/dependabot.yml) updates npm dependencies, GitHub
-Actions, Dockerfile images and dev container features. Puppeteer is the npm
-exception. [Renovate](../../.github/renovate.json) updates it together with
-its exact `allowScripts` permission. Check that the approved version matches
-the lockfile before merging.
+Actions, Dockerfile images and dev container features. TypeScript major updates
+are paused until the checker can enforce Astro warnings on the next major.
+
+[Renovate](../../.github/renovate.json) updates Puppeteer together with its
+exact `allowScripts` permission. Check that the approved version matches the
+lockfile before merging.
 
 Renovate groups the Node.js LTS major across the five `.node-version` files,
 the application engine, dev container and sandbox. It tracks npm releases

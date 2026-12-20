@@ -21,13 +21,8 @@ Add new checks to the [checks workflow](../../.github/workflows/__checks.yml).
 The publication and gate dependencies in [shared CI](../../.github/workflows/__shared-ci.yml)
 stay unchanged.
 
-Internal action packages use the native Node test preset. The site keeps its
-custom test script so browser setup runs before Vitest; reporting options live in
-`application/vitest.config.ts`. Its lint job runs the shared Biome preset and
-`npm run lint:ci`. The latter collects TypeScript errors and Astro compiler
-warnings in `astro-report.txt` and runs `humanize:check` for the Checkstyle
-report. Both reports go to `CI_REPORTS_DIR` (locally, `.reports/`).
-
-Astro's content mapper forwards only errors. The CI script also reads compiler
-warnings directly so an unterminated HTML comment still fails the check. Each
-check runs and retains its diagnostics even if another check fails.
+Internal action packages use the native Node test preset. The site runs browser
+setup before Vitest and configures reporting in `application/vitest.config.ts`.
+The lint job runs the shared Biome and Astro presets plus `humanize:check`.
+Astro warnings and errors both fail the job. Each check retains its own
+diagnostics even if another check fails.
