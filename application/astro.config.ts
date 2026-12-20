@@ -6,7 +6,7 @@ import partytown from '@astrojs/partytown';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import type { AstroIntegration, AstroUserConfig } from 'astro';
+import type { AstroIntegration } from 'astro';
 import { defineConfig } from 'astro/config';
 import compress from 'astro-compress';
 import icon from 'astro-icon';
@@ -24,12 +24,6 @@ const themeConfig = (await loadConfig(path.join(__dirname, 'src/config.yaml'))) 
 const hasExternalScripts = true;
 const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroIntegration)[] = []) =>
   hasExternalScripts ? (Array.isArray(items) ? items.map((item) => item()) : [items()]) : [];
-
-type AstroVitePlugins = NonNullable<NonNullable<AstroUserConfig['vite']>['plugins']>;
-
-// Astro and Tailwind currently resolve Vite through different type identities.
-// The plugin is valid at runtime, so we narrow the bridge to this one field.
-const vitePlugins = [tailwindcss()] as unknown as AstroVitePlugins;
 
 process.env.ASTRO_TELEMETRY_DISABLED = '1';
 
@@ -99,7 +93,7 @@ export default defineConfig({
   },
 
   vite: {
-    plugins: vitePlugins,
+    plugins: [tailwindcss()],
     resolve: {
       alias: {
         '~': path.resolve(__dirname, './src'),

@@ -11,12 +11,12 @@
 
 <!-- markdownlint-enable MD013 -->
 
-Marketing site for Hoverkraft, built with [Astro](https://astro.build/) 6 and Tailwind CSS. The production code lives under `application/` and is packaged for deployment as a static site.
+Marketing site for Hoverkraft, built with [Astro](https://astro.build/) and Tailwind CSS. The production code lives under `application/` and is packaged for deployment as a static site.
 
 ## Requirements
 
-- Node.js 22.12+
-- npm 9+
+- Node.js 22.23.4 or later in the 22.x line, 24.x, or 26+
+- npm 10.8.2+
 - Docker (optional, used by linting workflow)
 
 ## Getting Started
@@ -35,9 +35,9 @@ npm run preview --prefix application
 
 ## Development Workflow
 
-- `make lint` – Run Biome and Astro checks (accepts globs: `make lint src/pages`)
+- `make lint` - Run Biome, type checks, and content checks
 - `make lint-fix` – Apply automated fixes via npm audit + Dockerized linter
-- `make build` – Run `astro check` and produce a production build
+- `make build` - Type-check Astro and TypeScript files and build the production site
 - `make ci` – Run prepare, lint, and build sequentially
 - `npm run preview --prefix application` – Serve the built site for QA
 - `npm test --prefix application` - Run unit tests and browser regression tests, also included in CI.

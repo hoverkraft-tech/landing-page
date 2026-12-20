@@ -1,11 +1,19 @@
 # Quality checks
 
-Run `npm run lint` from `application/` for Biome, Astro diagnostics and content
+Run `npm run lint` from `application/` for Biome, type checks and content
 checks. Use `make test` for ordinary tests and `make test-coverage` for coverage
 across the application and action packages. The application preserves its browser
 setup hook for both commands. `make ci` installs locked dependencies, runs the
 linters, builds the site and tests all packages. Run `make lint-fix` or
 `make audit-fix` separately to change files.
+
+Run `npm run lint:astro` in `application/` to check types independently. It runs
+`astro sync` to generate project types, then `tsc --noEmit --runExternalCode`.
+TypeScript 7.1 uses Astro's experimental
+[content mapper](https://github.com/withastro/astro/tree/main/packages/language-tools/ts-content-mapper)
+to check frontmatter, templates and browser scripts in `.astro` files. The flag
+allows TypeScript to execute the mapper configured in `tsconfig.json`. Only run
+it in a trusted checkout. [CI also checks compiler warnings](ci-reports.md).
 
 When adding a JavaScript action under `.github/actions/`, include its directory
 in the [CI matrix](../../.github/workflows/__checks.yml). Local Make targets

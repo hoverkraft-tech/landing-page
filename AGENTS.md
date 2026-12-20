@@ -8,7 +8,7 @@ This file is written for automated coding agents (for example: Copilot coding ag
 
 ## Quick Start
 
-This repository hosts Hoverkraft's marketing site, built with Astro 5 and Tailwind CSS inside the `application/` directory. Environment requirements, setup commands, and the development workflow live in the [Project readme](README.md).
+This repository hosts Hoverkraft's marketing site, built with Astro and Tailwind CSS inside the `application/` directory. Environment requirements, setup commands, and the development workflow live in the [Project readme](README.md).
 
 ### Primary documentation touchpoints
 
