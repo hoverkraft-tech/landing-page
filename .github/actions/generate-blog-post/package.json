@@ -16,8 +16,8 @@
   "author": "HoverKraft Tech",
   "license": "0BSD",
   "dependencies": {
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.11",
     "humanize-ai-lib": "^1.1.0",
-    "openai": "^7.62.0"
+    "openai": "^7.80.0"
   }
 }
