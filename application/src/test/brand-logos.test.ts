@@ -1,13 +1,14 @@
-import { join } from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
+import { collectFiles } from '../../scripts/generate-downloadable-assets/fs-utils.mjs';
+import { logosDir } from '../../scripts/generate-downloadable-assets/paths.mjs';
+
+const logos = await collectFiles(logosDir);
+const svgLogos = logos.filter(({ relativePath }) => relativePath.endsWith('.svg'));
 
 describe('Imported brand logos', () => {
-  // The download pack ships these originals unchanged, including XML CDATA in their styles.
-  it.each(['icon', 'project', 'text-dark', 'text-light'])('loads logo-%s.svg as an SVG', async (name) => {
-    const file = join(import.meta.dirname, '../assets/images/brand/logo', `logo-${name}.svg`);
-
-    const { format, width, height } = await sharp(file).metadata();
+  it.each(svgLogos)('loads $relativePath as an SVG', async ({ absolutePath }) => {
+    const { format, width, height } = await sharp(absolutePath).metadata();
 
     expect(format).toBe('svg');
     expect(width).toBeGreaterThan(0);
