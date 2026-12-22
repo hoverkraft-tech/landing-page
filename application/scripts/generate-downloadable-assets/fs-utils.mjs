@@ -15,6 +15,7 @@ async function fileExists(filePath) {
   }
 }
 
+/** @returns {Promise<Array<{ absolutePath: string, relativePath: string }>>} */
 async function collectFiles(rootDir, currentDir = rootDir) {
   const entries = await fs.readdir(currentDir, { withFileTypes: true });
   const files = [];
