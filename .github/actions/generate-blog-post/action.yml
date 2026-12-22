@@ -33,7 +33,7 @@ outputs:
 runs:
   using: "composite"
   steps:
-    - uses: hoverkraft-tech/ci-github-nodejs/actions/setup-node@3dd979fbf23d337919b7ff1d97148ecb54d94cae # 5.0.0
+    - uses: hoverkraft-tech/ci-github-nodejs/actions/setup-node@397d24655353464c26297c227b83c8bb4348fbbe # 6.0.0
       with:
         working-directory: ${{ github.action_path }}
 
