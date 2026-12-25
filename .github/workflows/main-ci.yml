@@ -37,7 +37,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - id: generate-github-actions-docs
-        uses: hoverkraft-tech/ci-dokumentor@f3247c6d5858347a11b4a328d9626750b4d49517 # 0.6.2
+        uses: hoverkraft-tech/ci-dokumentor@7faa98b282447fdb62f8bde60f0449a74ea85004 # 0.7.0
         with:
           source: |
             .github/actions/**/action.yml
