@@ -16,7 +16,7 @@ Marketing site for Hoverkraft, built with [Astro](https://astro.build/) and Tail
 ## Requirements
 
 - Node.js 26.x (latest LTS)
-- npm 10.8.2+
+- npm 11.21.3+
 - Docker (optional, used by linting workflow)
 
 ## Getting Started
