@@ -8,8 +8,7 @@ linters, builds the site and tests all packages. Run `make lint-fix` or
 `make audit-fix` separately to change files.
 
 Run `npm run lint:astro` in `application/` for Astro diagnostics alone.
-To fail on warnings as [CI](ci-reports.md) does, run
-`npm run lint:astro -- --minimumFailingSeverity warning`.
+Use the [CI warning threshold](#typescript-upgrades) when checking an upgrade.
 
 When adding a JavaScript action under `.github/actions/`, include its directory
 in the [CI matrix](../../.github/workflows/__checks.yml). Local Make targets
@@ -31,8 +30,10 @@ satisfy the source-code formatter: the next branding update replaces them.
 ## Dependency updates
 
 [Dependabot](../../.github/dependabot.yml) updates npm dependencies, GitHub
-Actions, Dockerfile images and dev container features. When reviewing a
-TypeScript upgrade, verify that the Astro check still fails on warnings.
+Actions, Dockerfile images and dev container features. It opens separate pull
+requests for TypeScript so a compiler incompatibility with Astro cannot block
+other development dependency updates.
+
 For Puppeteer, the build and test hooks install the matching Chrome version
 with `npm run setup:browser`. No version-specific install permission is needed.
 
@@ -56,3 +57,13 @@ The [Renovate workflow](../../.github/workflows/__renovate.yml) runs weekly
 and supports manual runs from GitHub Actions. It uses the repository's CI bot
 and waits seven days for releases with a publication timestamp. Review the
 proposed updates in the dependency dashboard and their pull requests.
+
+### TypeScript upgrades
+
+From `application/`, run `npm ci --strict-peer-deps` to check compatibility
+with `@astrojs/check`. Then verify that warnings still fail [CI](ci-reports.md).
+
+1. Create a temporary `.astro` file in `src/` containing only `<!-- unclosed`.
+2. Run `npm run lint:astro -- --minimumFailingSeverity warning`. It should exit
+   with code 1 and report one `Unterminated comment` warning and no errors.
+3. Delete the temporary file and confirm the same command passes.

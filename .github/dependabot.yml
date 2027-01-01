@@ -37,6 +37,8 @@ updates:
         dependency-type: "development"
         patterns:
           - "*"
+        exclude-patterns:
+          - "typescript"
       npm-production-dependencies:
         dependency-type: "production"
         patterns:
