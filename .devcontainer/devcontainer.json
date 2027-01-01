@@ -47,7 +47,7 @@
           },
           "lighthouse": {
             "command": "npx",
-            "args": ["lighthouse-mcp@0.1.23"]
+            "args": ["lighthouse-mcp@0.1.25"]
           },
           "image-generator-gpt-image": {
             "command": "npx",
