@@ -64,7 +64,7 @@
     "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/partytown": "^2.1.9",
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@iconify-json/flat-color-icons": "^1.2.3",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
@@ -80,7 +80,7 @@
     "sharp": "^0.35.6",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "unist-util-visit": "^5.2.0",
     "vitest": "^5.1.2"
   },
