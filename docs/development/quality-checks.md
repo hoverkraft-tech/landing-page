@@ -36,6 +36,16 @@ TypeScript upgrade, verify that the Astro check still fails on warnings.
 For Puppeteer, the build and test hooks install the matching Chrome version
 with `npm run setup:browser`. No version-specific install permission is needed.
 
+The site uses [Astro's HTML compression](https://docs.astro.build/en/reference/configuration-reference/#compresshtml)
+and [Vite's build minifiers](https://vite.dev/config/build-options#build-minify).
+When changing these settings, check the generated page titles and links in
+`application/dist/` and both PDFs in `application/dist/brand/downloads/`.
+
+The [SVGO overrides](../../application/package.json) update `css-what` and let
+`css-select` resolve a patched `domutils`. When upgrading SVGO, run
+`npm ls svgo css-select css-what domutils` and `npm audit` from `application/`.
+Remove overrides once SVGO's own dependency ranges cover the fixes.
+
 [Renovate](../../.github/renovate.json) groups the Node.js LTS major across
 the five `.node-version` files, the application engine, dev container and
 sandbox. It tracks npm releases bundled with Node.js LTS and keeps both

@@ -21,7 +21,6 @@ const astroViteConfig = getViteConfig(
   },
   {
     // Keep component/unit tests minimal and deterministic.
-    // We don't want site integrations (sitemap, compress, etc.) running in unit tests.
     // Keep the React integration so TSX components still get the expected transform.
     configFile: false,
     integrations: [react()],
